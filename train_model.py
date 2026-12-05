@@ -47,9 +47,11 @@ print("Testing records:", len(X_test))
 
 # Step 5: Create Machine Learning model
 model = RandomForestRegressor(
-    n_estimators=100,
+    n_estimators=20,
+    max_depth=12,
+    min_samples_leaf=5,
     random_state=42,
-    n_jobs=-1
+    n_jobs=1
 )
 
 # Step 6: Train model
