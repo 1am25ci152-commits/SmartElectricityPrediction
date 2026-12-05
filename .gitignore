@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+data/household_power_consumption.txt
+models/final_model.pkl

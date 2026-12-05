@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Electricity Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        .result {
+            background: #e8f1ff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Electricity Load Prediction</h2>
+
+    <form method="POST">
+
+        <input type="number" name="hour"
+        min="0" max="23" placeholder="Hour (0-23)" required>
+
+        <input type="number" name="day"
+        min="1" max="31" placeholder="Day (1-31)" required>
+
+        <input type="number" name="month"
+        min="1" max="12" placeholder="Month (1-12)" required>
+
+        <input type="number" name="day_of_week"
+        min="0" max="6" placeholder="Day of Week (0-6)" required>
+
+        <input type="number" step="any" min="0"
+        name="previous_hour"
+        placeholder="Previous Hour Load (kW)" required>
+
+        <input type="number" step="any" min="0"
+        name="previous_day"
+        placeholder="Previous Day Load (kW)" required>
+
+        <button type="submit">Predict My Load</button>
+
+    </form>
+
+    {% if prediction is not none %}
+
+    <div class="result">
+
+        <h3>Predicted Electricity Load</h3>
+        <h2>{{ prediction }} kW</h2>
+
+        <h3>Estimated Monthly Bill</h3>
+        <h2>₹{{ estimated_bill }}</h2>
+
+        <p>Estimated using ₹7 per unit.</p>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Electricity Prediction</title>
+    <a href="{{ url_for('user_prediction') }}">
+    <button type="button">Predict My Electricity Load</button>
+</a>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Electricity Load Prediction System</h1>
+
+    <p>Electricity Monitoring Dashboard</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Current Load</h2>
+            <h3>{{ current_load }} kW</h3>
+        </div>
+
+        <div class="card">
+            <h2>Predicted Load</h2>
+            <h3>{{ prediction }} kW</h3>
+        </div>
+
+    </div>
+    <!-- Electricity Bill Details -->
+
+<div class="cards">
+
+    <div class="card">
+        <h2>Daily Consumption</h2>
+        <h3>{{ daily_kwh }} kWh</h3>
+    </div>
+
+    <div class="card">
+        <h2>Monthly Consumption</h2>
+        <h3>{{ monthly_kwh }} kWh</h3>
+    </div>
+
+    <div class="card">
+        <h2>Estimated Electricity Bill</h2>
+        <h3>₹ {{ estimated_bill }}</h3>
+    </div>
+
+</div>
+
+    <!-- Electricity Usage Alert -->
+
+<div class="alert-box">
+    <h2>Electricity Usage Status</h2>
+    <h3>{{ alert_message }}</h3>
+</div>
+    <div class="chart-container">
+        <h2>Hourly Electricity Consumption</h2>
+        <canvas id="loadChart"></canvas>
+    </div>
+    <div class="chart-container">
+    <h2>Daily Electricity Consumption</h2>
+    <canvas id="dailyChart"></canvas>
+</div>
+
+<div class="chart-container">
+    <h2>Monthly Electricity Consumption</h2>
+    <canvas id="monthlyChart"></canvas>
+</div>
+
+    <p class="message">
+        AI Based Electricity Load Prediction
+    </p>
+
+</div>
+
+<h2>Actual vs Predicted Electricity Load</h2>
+
+<canvas id="predictionChart"></canvas>
+
+<h2>Model Accuracy</h2>
+
+<div class="accuracy-container">
+    <div class="accuracy-card">
+        <h3>MAE</h3>
+        <p>{{ mae }}</p>
+    </div>
+
+    <div class="accuracy-card">
+        <h3>RMSE</h3>
+        <p>{{ rmse }}</p>
+    </div>
+
+    <div class="accuracy-card">
+        <h3>R2 Score</h3>
+        <p>{{ r2 }}</p>
+    </div>
+</div>
+
+<script>
+const labels = {{ chart_labels | tojson }};
+const values = {{ chart_values | tojson }};
+
+const ctx = document.getElementById('loadChart');
+
+new Chart(ctx, {
+    type: 'line',
+
+    data: {
+        labels: labels,
+
+        datasets: [{
+            label: 'Electricity Load (kW)',
+            data: values,
+            borderColor: '#087e8b',
+            backgroundColor: 'rgba(8,126,139,0.15)',
+            fill: true,
+            tension: 0.3
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Load (kW)'
+                }
+            },
+
+            x: {
+                title: {
+                    display: true,
+                    text: 'Time'
+                }
+            }
+        }
+    }
+});
+// Daily Consumption Graph
+new Chart(document.getElementById('dailyChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ daily_labels | tojson }},
+        datasets: [{
+            label: 'Daily Usage (kWh)',
+            data: {{ daily_values | tojson }},
+            backgroundColor: 'skyblue'
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+// Monthly Consumption Graph
+new Chart(document.getElementById('monthlyChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ monthly_labels | tojson }},
+        datasets: [{
+            label: 'Monthly Usage (kWh)',
+            data: {{ monthly_values | tojson }},
+            backgroundColor: 'orange'
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+new Chart(document.getElementById('predictionChart'), {
+    type: 'line',
+    data: {
+        labels: {{ range(1, actual_values|length + 1)|list|tojson }},
+        datasets: [
+            {
+                label: 'Actual Load',
+                data: {{ actual_values|tojson }},
+                borderColor: 'blue',
+                fill: false
+            },
+            {
+                label: 'Predicted Load',
+                data: {{ predicted_values|tojson }},
+                borderColor: 'orange',
+                fill: false
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: 'Actual vs Predicted Electricity Load'
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
